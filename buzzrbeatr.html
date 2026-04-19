@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buzzr Beatr | Never Miss the Moment</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --court: #c8622a;
+    --orange: #f97316;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --grey: #888;
+    --line: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+
+  .nav-logo span { color: var(--orange); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--grey);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+
+  .nav-cta {
+    background: var(--orange);
+    color: var(--black) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+  }
+
+  .nav-cta:hover { background: #ea6c0a; color: var(--black) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 2.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  .hero-court {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 80%, rgba(200,98,42,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(249,115,22,0.06) 0%, transparent 60%);
+  }
+
+  /* court lines */
+  .court-lines {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-image:
+      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 13rem);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+    max-width: 900px;
+  }
+
+  .hero-title span { color: var(--orange); }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1.15rem;
+    color: var(--grey);
+    max-width: 520px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .hero-actions {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: var(--black);
+    padding: 0.9rem 2.2rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: transform 0.15s, background 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); background: #ea6c0a; }
+
+  .btn-ghost {
+    color: var(--cream);
+    font-size: 0.95rem;
+    text-decoration: none;
+    padding: 0.9rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+  .hero-badge {
+    position: absolute;
+    top: 50%;
+    right: 6%;
+    transform: translateY(-50%);
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 1px solid rgba(249,115,22,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0;
+    animation: fadeIn 1s 1s forwards;
+  }
+
+  .hero-badge::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 1px solid rgba(249,115,22,0.15);
+  }
+
+  .hero-badge-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-badge-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .hero-badge-sub {
+    font-size: 0.7rem;
+    color: var(--grey);
+    margin-top: 0.3rem;
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--orange);
+    padding: 0.7rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    animation: ticker 20s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    color: var(--black);
+    padding: 0 2rem;
+  }
+
+  .ticker-dot {
+    color: rgba(0,0,0,0.3);
+    padding: 0 0.5rem;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 6rem 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    color: var(--grey);
+    line-height: 1.75;
+    font-size: 0.97rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--line);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ── WHAT IS IT ── */
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .what-visual {
+    background: rgba(200,98,42,0.06);
+    border: 1px solid rgba(200,98,42,0.2);
+    border-radius: 8px;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .what-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(249,115,22,0.08) 0%, transparent 70%);
+  }
+
+  .camera-icon {
+    font-size: 5rem;
+    opacity: 0.6;
+  }
+
+  .what-text p + p { margin-top: 1rem; }
+
+  /* ── FEATURES ── */
+  #features {
+    background: rgba(255,255,255,0.015);
+    max-width: none;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  #features > .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2.5rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 3rem;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .feature-card {
+    background: var(--black);
+    padding: 2.5rem;
+    transition: background 0.25s;
+    position: relative;
+  }
+
+  .feature-card:hover { background: rgba(249,115,22,0.04); }
+
+  .feature-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--orange);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+    opacity: 0.7;
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature-card h3 { font-size: 1.3rem; margin-bottom: 0.7rem; }
+  .feature-card p { font-size: 0.9rem; }
+
+  /* ── LIVE WATCH ── */
+  .watch-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .join-demo {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 2.5rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .join-demo-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .join-code-display {
+    text-align: center;
+    margin: 2rem 0;
+  }
+
+  .join-code-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 0.8rem;
+  }
+
+  .join-code {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 0.3em;
+    color: var(--orange);
+    display: block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .join-input-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .join-input {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.7rem 1rem;
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .join-input:focus { border-color: var(--orange); }
+  .join-input::placeholder { color: rgba(255,255,255,0.2); }
+
+  .join-btn {
+    background: var(--orange);
+    color: var(--black);
+    border: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: background 0.15s;
+  }
+
+  .join-btn:hover { background: #ea6c0a; }
+
+  .live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    color: #4ade80;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: blink 1.2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .watch-text p + p { margin-top: 1rem; }
+
+  .watch-steps {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .watch-step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--orange);
+    background: rgba(249,115,22,0.1);
+    border: 1px solid rgba(249,115,22,0.2);
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .step-text { font-size: 0.9rem; color: var(--grey); line-height: 1.5; }
+
+  /* ── SWOT ── */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+
+  .swot-card {
+    padding: 2.5rem;
+    background: var(--black);
+  }
+
+  .swot-card-s { border-left: 3px solid #4ade80; }
+  .swot-card-w { border-left: 3px solid #f87171; }
+  .swot-card-o { border-left: 3px solid #60a5fa; }
+  .swot-card-t { border-left: 3px solid #fb923c; }
+
+  .swot-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .swot-card-s .swot-label { color: #4ade80; }
+  .swot-card-w .swot-label { color: #f87171; }
+  .swot-card-o .swot-label { color: #60a5fa; }
+  .swot-card-t .swot-label { color: #fb923c; }
+
+  .swot-items { list-style: none; }
+  .swot-items li {
+    font-size: 0.9rem;
+    color: var(--grey);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.5;
+  }
+  .swot-items li:last-child { border-bottom: none; }
+
+  /* ── STATS ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 3rem;
+    background: var(--line);
+    gap: 1.5px;
+  }
+
+  .stat-box {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--orange);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--grey);
+    margin-top: 0.5rem;
+    line-height: 1.4;
+  }
+
+  /* ── PARTNERS ── */
+  .partners-row {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .partner-card {
+    flex: 1;
+    min-width: 260px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: border-color 0.25s;
+  }
+
+  .partner-card:hover { border-color: rgba(249,115,22,0.3); }
+
+  .partner-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+
+  /* ── MISSION ── */
+  .mission-block {
+    background: rgba(249,115,22,0.05);
+    border: 1px solid rgba(249,115,22,0.15);
+    border-radius: 8px;
+    padding: 3.5rem;
+    margin-top: 3rem;
+  }
+
+  .mission-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .mission-quote span { color: var(--orange); }
+
+  /* ── PREORDER ── */
+  .preorder-section {
+    text-align: center;
+    background: var(--orange);
+    border-radius: 12px;
+    padding: 5rem 3rem;
+    margin-top: 2rem;
+  }
+
+  .preorder-section h2 { color: var(--black); }
+  .preorder-section p { color: rgba(0,0,0,0.6); max-width: 520px; margin: 0 auto 2rem; }
+
+  .preorder-section .btn-primary {
+    background: var(--black);
+    color: var(--white);
+    font-size: 1rem;
+    padding: 1rem 2.5rem;
+  }
+
+  .preorder-section .btn-primary:hover { background: #1a1a1a; }
+
+  .preorder-section .label { color: rgba(0,0,0,0.5); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 3rem 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--orange); }
+
+  .footer-note {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .hero-badge { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .what-grid, .watch-section { grid-template-columns: 1fr; gap: 2.5rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .swot-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Buzzr<span>.</span>Beatr</div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#watch">Live Watch</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#preorder" class="nav-cta">Pre-Order</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-court"></div>
+  <div class="court-lines"></div>
+
+  <div class="hero-badge">
+    <div class="hero-badge-label">Starting From</div>
+    <div class="hero-badge-value">$0</div>
+    <div class="hero-badge-sub">Pre-order now</div>
+  </div>
+
+  <div class="hero-eyebrow">AI-Powered Basketball Recording &nbsp;·&nbsp; buzzrbeatr.com.au</div>
+  <h1 class="hero-title">Never Miss<br>The <span>Moment.</span></h1>
+  <p class="hero-sub">Buzzr Beatr automatically records your basketball games using AI — so you never have to press record at the right time. It just knows.</p>
+  <div class="hero-actions">
+    <a href="#preorder" class="btn-primary">Pre-Order Now</a>
+    <a href="#features" class="btn-ghost">See How It Works</a>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">AI RECORDING</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">PLAYER TRACKING</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">LIVE STREAMING</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">BUILT-IN SWOT</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">JOIN CODES</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">HIGHLIGHT CLIPS</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">COACH TOOLS</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">AI RECORDING</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">PLAYER TRACKING</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">LIVE STREAMING</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">BUILT-IN SWOT</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">JOIN CODES</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">HIGHLIGHT CLIPS</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">COACH TOOLS</span><span class="ticker-dot">·</span>
+  </div>
+</div>
+
+<!-- WHAT IS IT -->
+<section id="about">
+  <div class="what-grid">
+    <div class="what-text reveal">
+      <div class="label">What is Buzzr Beatr?</div>
+      <h2>Pro-Level Tools.<br>For Every Team.</h2>
+      <p>High-level basketball teams have analysts, cameras, and full tracking setups. Local and domestic teams don't. Most of the time someone just holds up a phone and hopes for the best.</p>
+      <p style="margin-top:1rem">Buzzr Beatr closes that gap. It's an AI-powered camera system built specifically for basketball — not a generic sports camera. The AI knows what to look for on a basketball court, so it records automatically when something worth capturing happens.</p>
+      <p style="margin-top:1rem">And beyond training — it captures the moments you can't plan for. A buzzer beater. A comeback from way down. A player finally nailing something they've been working on for weeks.</p>
+    </div>
+    <div class="what-visual reveal">
+      <div style="text-align:center; position:relative; z-index:1;">
+        <div style="font-size:5rem;">🏀</div>
+        <div style="font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--orange); letter-spacing:0.15em; text-transform:uppercase; margin-top:1rem;">AI is watching</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section id="features" class="section-full">
+  <div class="inner">
+    <div class="label reveal">Core Features</div>
+    <h2 class="reveal">Everything Your<br>Team Needs.</h2>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-num">01</div>
+        <div class="feature-icon">🤖</div>
+        <h3>Smart AI Recording</h3>
+        <p>The camera decides when to record based on what's actually happening in the game. No more missing the moment because no one hit record in time.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-num">02</div>
+        <div class="feature-icon">🎯</div>
+        <h3>Player Tracking</h3>
+        <p>The AI follows individual players throughout the game and during drills, building a profile of their performance over time.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-num">03</div>
+        <div class="feature-icon">📊</div>
+        <h3>Built-In SWOT</h3>
+        <p>Automatically generates a Strengths, Weaknesses, Opportunities and Threats analysis for your team and the opposition during the game.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-num">04</div>
+        <div class="feature-icon">📡</div>
+        <h3>Live Streaming</h3>
+        <p>Share a join code before the game and let family, friends and anyone else watch live from anywhere in the world through the app or website.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-num">05</div>
+        <div class="feature-icon">✂️</div>
+        <h3>Auto Highlights</h3>
+        <p>The AI cuts together the best moments from the game automatically — ready to share on social media straight after the final buzzer.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-num">06</div>
+        <div class="feature-icon">🔒</div>
+        <h3>Private & Secure</h3>
+        <p>Your footage stays yours. Videos are only accessible to the person who recorded them. Live streams are private — only people with your code can watch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LIVE WATCH -->
+<section id="watch">
+  <div class="watch-section">
+    <div class="watch-text reveal">
+      <div class="label">Buzzr Beatr Watch</div>
+      <h2>Watch Live.<br>From Anywhere.</h2>
+      <p>Can't make it to the game? That doesn't mean you have to miss it. When the camera operator starts recording, they can turn on Live Viewing in the app and a unique 6-digit join code is generated automatically.</p>
+      <p style="margin-top:1rem">Share the code in a group chat before the game. Anyone with the code can open the app or go to <strong style="color:var(--cream)">watch.buzzrbeatr.com.au</strong> and join the stream live — along with real-time stats the AI is tracking.</p>
+
+      <div class="watch-steps">
+        <div class="watch-step">
+          <span class="step-num">01</span>
+          <span class="step-text">Operator starts recording and switches on Live Viewing in the app</span>
+        </div>
+        <div class="watch-step">
+          <span class="step-num">02</span>
+          <span class="step-text">A join code like <strong style="color:var(--orange); font-family:'DM Mono',monospace">BB-4821</strong> is generated and shared with family and friends</span>
+        </div>
+        <div class="watch-step">
+          <span class="step-num">03</span>
+          <span class="step-text">Viewers enter the code in the app or website and watch live — with stats, score and player highlights</span>
+        </div>
+        <div class="watch-step">
+          <span class="step-num">04</span>
+          <span class="step-text">Stream ends automatically when recording stops. No lingering streams.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="join-demo reveal">
+      <div class="join-demo-title">Buzzr Beatr Watch &nbsp;·&nbsp; Live Viewer</div>
+
+      <div class="join-code-display">
+        <div class="join-code-label">Current Game Code</div>
+        <span class="join-code">BB·4821</span>
+      </div>
+
+      <div style="border-top:1px solid var(--line); padding-top:1.5rem;">
+        <div style="font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--grey); margin-bottom:0.8rem;">Join a game</div>
+        <div class="join-input-row">
+          <input class="join-input" type="text" placeholder="Enter code e.g. BB-4821" maxlength="7">
+          <button class="join-btn" onclick="this.textContent='Joining...'">JOIN</button>
+        </div>
+      </div>
+
+      <div class="live-indicator">
+        <div class="live-dot"></div>
+        2 viewers watching now
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STATS -->
+<section>
+  <div class="label reveal">By the numbers</div>
+  <h2 class="reveal">Built for Real Basketball.</h2>
+  <div class="stats-row reveal">
+    <div class="stat-box">
+      <span class="stat-value">AI</span>
+      <div class="stat-label">Powered recording — no camera operator needed</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-value">24/7</span>
+      <div class="stat-label">Cloud storage for your game footage and stats</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-value">100%</span>
+      <div class="stat-label">Private — your footage never shared without consent</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-value">DTC</span>
+      <div class="stat-label">Direct to your door — no middlemen, no markups</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SWOT -->
+<section>
+  <div class="label reveal">Strategic Planning</div>
+  <h2 class="reveal">Automatic SWOT.<br>Every Game.</h2>
+  <p class="reveal" style="max-width:560px">Coaches usually have to build their SWOT analysis manually after a game. Buzzr Beatr does it during the game — tracking both your team and the opposition in real time.</p>
+  <div class="swot-grid reveal">
+    <div class="swot-card swot-card-s">
+      <div class="swot-label">Strengths</div>
+      <ul class="swot-items">
+        <li>Best plays and scoring runs</li>
+        <li>Individual player standout moments</li>
+        <li>Defensive patterns that worked</li>
+      </ul>
+    </div>
+    <div class="swot-card swot-card-w">
+      <div class="swot-label">Weaknesses</div>
+      <ul class="swot-items">
+        <li>Turnover hotspots on the court</li>
+        <li>Missed shot patterns by player</li>
+        <li>Defensive gaps exploited</li>
+      </ul>
+    </div>
+    <div class="swot-card swot-card-o">
+      <div class="swot-label">Opportunities</div>
+      <ul class="swot-items">
+        <li>Opposition weaknesses to target</li>
+        <li>Matchup advantages identified</li>
+        <li>Second-half adjustment suggestions</li>
+      </ul>
+    </div>
+    <div class="swot-card swot-card-t">
+      <div class="swot-label">Threats</div>
+      <ul class="swot-items">
+        <li>Opposition's key players and runs</li>
+        <li>Patterns that broke your defence</li>
+        <li>Momentum shifts flagged in real time</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PARTNERS -->
+<section>
+  <div class="label reveal">Support Partners</div>
+  <h2 class="reveal">Built With the<br>Best in the Game.</h2>
+  <div class="partners-row reveal">
+    <div class="partner-card">
+      <div class="partner-name">Veo</div>
+      <p>Veo pioneered AI sports recording for football clubs. Their approach to automated capture and community-level streaming directly inspired the Buzzr Beatr camera system.</p>
+    </div>
+    <div class="partner-card">
+      <div class="partner-name">Spalding</div>
+      <p>Spalding's TF DNA Smart Basketball tracks shot arc, spin rate, makes and misses via a built-in sensor. Buzzr Beatr is designed to work alongside this ball data for the full picture.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="label reveal">Our Mission</div>
+  <div class="mission-block reveal">
+    <div class="mission-quote">
+      "High-level teams have analysts, cameras, and tracking setups. <span>Local teams deserve the same.</span> Buzzr Beatr exists to close that gap."
+    </div>
+    <p>I've played a lot of basketball and watched even more. At the high levels, teams have all this technology because the players are known worldwide and the money is there. But at the domestic level — at local comps and school games — none of that exists. Coaches are writing notes on paper and players are watching shaky phone videos from bad angles.</p>
+    <p style="margin-top:1rem">I also wanted to capture the moments no one believes actually happened. The buzzer beater. The comeback. Those moments disappear because no one hit record in time. Buzzr Beatr catches all of it.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PREORDER -->
+<section id="preorder">
+  <div class="preorder-section reveal">
+    <div class="label">Early Access</div>
+    <h2>Be First.<br>Pre-Order Now.</h2>
+    <p>Pre-order Buzzr Beatr at a discounted early-adopter price. No payment taken until we ship. Cancel any time.</p>
+    <a href="#" class="btn-primary">Reserve Your Unit</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Buzzr<span>.</span>Beatr</div>
+  <div class="footer-note">buzzrbeatr.com.au &nbsp;·&nbsp; Business SAC 2 &nbsp;·&nbsp; © 2026</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Join code input formatter
+  const input = document.querySelector('.join-input');
+  if (input) {
+    input.addEventListener('input', function() {
+      let val = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (val.length > 2) val = val.slice(0,2) + '-' + val.slice(2,6);
+      this.value = val;
+    });
+  }
+</script>
+
+</body>
+</html>
